@@ -61,18 +61,11 @@ export const projectsData: Project[] = [
     ]
   },
   {
-    title: 'Modern Portfolio Website',
-    description: 'Responsive portfolio website with dark mode, animations, and cyberpunk aesthetics. Built with modern web technologies.',
-    techStack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
-    githubUrl: 'https://github.com/GUSTAVO-39/GUSTAVO',
+    title: 'Coming Soon',
+    description: 'New project in development...',
+    techStack: [],
+    githubUrl: 'https://github.com/GUSTAVO-39',
     category: 'web',
-    features: [
-      'Glassmorphism design with modern UI/UX',
-      'Dark mode with gradient accents',
-      'Smooth animations using Framer Motion',
-      'Mobile-first responsive design',
-      'Project showcase with bento grid layout'
-    ]
   },
   {
     title: 'HoneyBlock (SecureMed)',

@@ -98,13 +98,13 @@ export default function Experience() {
             <h3 className="text-3xl font-bold text-gradient mb-6">About Me</h3>
             <div className="text-neutral/80 space-y-4 text-lg leading-relaxed">
               <p>
-                I'm a cybersecurity engineer and full stack developer who pairs offensive security skills with thoughtful product craft. I break things to understand them, then rebuild them to be stronger and smoother.
+                As a Cybersecurity Engineer and Full Stack Developer, I specialize in building secure, scalable applications with an offensive security mindset. My approach combines deep technical expertise with strategic product thinking to deliver solutions that are both robust and user-centric.
               </p>
               <p>
-                From CTFs and pentests to design systems and production launches, I focus on resilient architectures, clean interfaces, and shipping with confidence.
+                My experience spans penetration testing, CTF competitions, and full-stack development—from designing resilient system architectures to crafting intuitive user interfaces. I focus on identifying vulnerabilities early, implementing defense-in-depth strategies, and shipping production-ready applications with confidence.
               </p>
               <p>
-                Off the keyboard, you'll find me iterating on tooling, learning new attack paths, and refining experiences that feel intentional.
+                Beyond code, I'm committed to continuous learning in cybersecurity trends, emerging attack vectors, and modern development practices. I believe in building digital products that are not only functional and elegant, but fundamentally secure by design.
               </p>
             </div>
           </div>
