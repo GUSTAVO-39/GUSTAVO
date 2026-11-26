@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-midnight: #081226;
+  --color-navy: #13203f;
+  --color-line: #2a3766;
+  --color-indigo: #6366f1;
+  --color-blue: #3b82f6;
+  --color-blue-soft: #60a5fa;
+  --color-violet: #a78bfa;
+  --color-label: #818cf8;
+  --color-ice: #eef2ff;
+  --color-mist: #8a96bc;
+  --font-sans: var(--font-body);
+  --font-sig: var(--font-pinyon);
+  --font-sig-g: var(--font-parisienne);
+}
+
+html {
+  background: #081226;
+  color: #eef2ff;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body), system-ui, sans-serif;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+::selection {
+  background: #6366f1;
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Signature: written left to right, like a pen */
+.sig-write {
+  padding-left: 0.2em;
+  margin-left: -0.2em;
+  clip-path: inset(-20% 100% -40% -15%);
+  animation: sig-write 2.4s cubic-bezier(0.65, 0, 0.35, 1) 0.3s forwards;
+}
+@keyframes sig-write {
+  to { clip-path: inset(-20% -5% -40% -15%); }
+}
+
+.sig-nib {
+  offset-path: path("M0 60 C 120 0, 260 110, 400 40 S 640 70, 700 50");
+  animation: sig-nib 2.4s cubic-bezier(0.65, 0, 0.35, 1) 0.3s forwards;
+  opacity: 0;
+}
+@keyframes sig-nib {
+  0% { offset-distance: 0%; opacity: 1; }
+  92% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+
+.sig-swash {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: sig-swash 0.9s ease-out 2.5s forwards;
+}
+@keyframes sig-swash {
+  to { stroke-dashoffset: 0; }
+}
+
+.after-sig {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: after-sig 0.8s ease-out 2.8s forwards;
+}
+@keyframes after-sig {
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sig-write, .sig-swash, .after-sig { animation: none; clip-path: none; stroke-dashoffset: 0; opacity: 1; transform: none; }
+  .sig-nib { display: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* Skills strip */
+.marquee { animation: marquee 45s linear infinite; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Faint grid behind the hero, fading out at the edges */
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(42, 55, 102, 0.35) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(42, 55, 102, 0.35) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 70% 60% at 30% 40%, #000 20%, transparent 75%);
+}
+
+
+
+/* ---------- Galaxy + neon ---------- */
+.nebula { animation: nebula 26s ease-in-out infinite alternate; filter: blur(10px); }
+.nebula-slow { animation-duration: 38s; }
+@keyframes nebula { to { transform: translate3d(6vw, 4vh, 0) scale(1.12); } }
+
+.neon-text { text-shadow: 0 0 18px rgba(129, 140, 248, 0.55), 0 0 42px rgba(99, 102, 241, 0.35); }
+
+/* Shiny button: a light sweep crosses it on hover */
+.btn-shine { position: relative; overflow: hidden; isolation: isolate; box-shadow: 0 0 0 1px rgba(129,140,248,.5), 0 10px 40px -8px rgba(99,102,241,.75); }
+.btn-shine::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%); transform: translateX(-120%); transition: transform .8s ease; }
+.btn-shine:hover::after { transform: translateX(120%); }
+
+/* Border beam: a bright arc that travels around a card's border */
+@property --beam { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+.beam { position: relative; }
+.beam::before {
+  content: ""; position: absolute; inset: 0; padding: 1.5px; border-radius: inherit; pointer-events: none;
+  background: conic-gradient(from var(--beam), transparent 0 70%, var(--beam-color, #818cf8) 82%, #eef2ff 86%, transparent 92%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: beam 5s linear infinite;
+}
+@keyframes beam { to { --beam: 360deg; } }
+
+/* Planet in the hero */
+.planet-spin { animation: planet-spin 60s linear infinite; }
+@keyframes planet-spin { to { transform: rotate(360deg); } }
+.orbit { animation: orbit 18s linear infinite; }
+@keyframes orbit { to { transform: rotate(360deg); } }
+
+.marquee-reverse { animation-direction: reverse; }
